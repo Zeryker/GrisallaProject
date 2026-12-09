@@ -11,12 +11,23 @@ config_version=5
 [application]
 
 config/name="GrisallaProject"
+run/main_scene="res://scenes/main_menu.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+GodotAntigravityRuntime="*uid://xs0ih2mv2ggy"
+SteamManager="*uid://dpcj7ceuijix4"
+NetworkManager="*res://scripts/network/network_manager.gd"
 
 [dotnet]
 
 project/assembly_name="GrisallaProject"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot_antigravity_mcp/plugin.cfg")
 
 [physics]
 
@@ -27,3 +38,7 @@ project/assembly_name="GrisallaProject"
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+
+[steam]
+
+initialization/app_data/app_id=480

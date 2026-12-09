@@ -1,0 +1,214 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/battle_ui.gd" id="1_battle"]
+[ext_resource type="Script" path="res://scripts/core/match_controller.gd" id="2_mc"]
+[ext_resource type="Script" path="res://scripts/core/cpu_opponent.gd" id="3_cpu"]
+
+[node name="BattleScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_battle")
+
+[node name="MatchController" type="Node" parent="."]
+script = ExtResource("2_mc")
+
+[node name="CpuOpponent" type="Node" parent="."]
+script = ExtResource("3_cpu")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="RootVBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TopBar" type="HBoxContainer" parent="Margin/RootVBox"]
+layout_mode = 2
+
+[node name="SetLabel" type="Label" parent="Margin/RootVBox/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Set 1"
+
+[node name="PhaseLabel" type="Label" parent="Margin/RootVBox/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Ronda"
+horizontal_alignment = 1
+
+[node name="TimerLabel" type="Label" parent="Margin/RootVBox/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "4.0s"
+horizontal_alignment = 2
+
+[node name="PlayersBar" type="HBoxContainer" parent="Margin/RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="P1Box" type="VBoxContainer" parent="Margin/RootVBox/PlayersBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="P1NameLabel" type="Label" parent="Margin/RootVBox/PlayersBar/P1Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Yin"
+
+[node name="P1Sprite" type="ColorRect" parent="Margin/RootVBox/PlayersBar/P1Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_horizontal = 0
+color = Color(0.15, 0.15, 0.2, 1)
+
+[node name="P1LivesLabel" type="Label" parent="Margin/RootVBox/PlayersBar/P1Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Vidas: 5 / 10"
+
+[node name="P1ChargeLabel" type="Label" parent="Margin/RootVBox/PlayersBar/P1Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Especial: 0 / 4"
+
+[node name="P1SetsLabel" type="Label" parent="Margin/RootVBox/PlayersBar/P1Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Sets: 0"
+
+[node name="P2Box" type="VBoxContainer" parent="Margin/RootVBox/PlayersBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="P2NameLabel" type="Label" parent="Margin/RootVBox/PlayersBar/P2Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Yang"
+horizontal_alignment = 2
+
+[node name="P2Sprite" type="ColorRect" parent="Margin/RootVBox/PlayersBar/P2Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_horizontal = 8
+color = Color(0.9, 0.9, 0.85, 1)
+
+[node name="P2LivesLabel" type="Label" parent="Margin/RootVBox/PlayersBar/P2Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Vidas: 5 / 10"
+horizontal_alignment = 2
+
+[node name="P2ChargeLabel" type="Label" parent="Margin/RootVBox/PlayersBar/P2Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Especial: 0 / 4"
+horizontal_alignment = 2
+
+[node name="P2SetsLabel" type="Label" parent="Margin/RootVBox/PlayersBar/P2Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Sets: 0"
+horizontal_alignment = 2
+
+[node name="BattleStatusLabel" type="Label" parent="Margin/RootVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Estado"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="WordsVBox" type="VBoxContainer" parent="Margin/RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Row0" type="HBoxContainer" parent="Margin/RootVBox/WordsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+
+[node name="Tag0" type="Label" parent="Margin/RootVBox/WordsVBox/Row0"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+text = "Piedra"
+
+[node name="Word0" type="RichTextLabel" parent="Margin/RootVBox/WordsVBox/Row0"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(520, 40)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 26
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="Row1" type="HBoxContainer" parent="Margin/RootVBox/WordsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+
+[node name="Tag1" type="Label" parent="Margin/RootVBox/WordsVBox/Row1"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+text = "Papel"
+
+[node name="Word1" type="RichTextLabel" parent="Margin/RootVBox/WordsVBox/Row1"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(520, 40)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 26
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="Row2" type="HBoxContainer" parent="Margin/RootVBox/WordsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+
+[node name="Tag2" type="Label" parent="Margin/RootVBox/WordsVBox/Row2"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+text = "Tijeras"
+
+[node name="Word2" type="RichTextLabel" parent="Margin/RootVBox/WordsVBox/Row2"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(520, 40)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 26
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="BackButton" type="Button" parent="Margin/RootVBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Volver al Menú"
+
+[connection signal="pressed" from="Margin/RootVBox/BackButton" to="." method="_on_back_button_pressed"]

@@ -1,0 +1,112 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="CenterContainer/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "GRISALLA"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="CenterContainer/VBox"]
+layout_mode = 2
+text = "Prototipo Base Funcional"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="CenterContainer/VBox"]
+layout_mode = 2
+
+[node name="CpuTitle" type="Label" parent="CenterContainer/VBox"]
+layout_mode = 2
+text = "Vs CPU Local"
+horizontal_alignment = 1
+
+[node name="CpuButtons" type="HBoxContainer" parent="CenterContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="YinButton" type="Button" parent="CenterContainer/VBox/CpuButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Jugar como Yin"
+
+[node name="YangButton" type="Button" parent="CenterContainer/VBox/CpuButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Jugar como Yang"
+
+[node name="HSeparator2" type="HSeparator" parent="CenterContainer/VBox"]
+layout_mode = 2
+
+[node name="NetTitle" type="Label" parent="CenterContainer/VBox"]
+layout_mode = 2
+text = "Online PvP (P2P ENet)"
+horizontal_alignment = 1
+
+[node name="NetFields" type="HBoxContainer" parent="CenterContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="IpInput" type="LineEdit" parent="CenterContainer/VBox/NetFields"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "127.0.0.1"
+placeholder_text = "IP del Host"
+
+[node name="PortInput" type="LineEdit" parent="CenterContainer/VBox/NetFields"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+text = "7777"
+placeholder_text = "Puerto"
+
+[node name="NetButtons" type="HBoxContainer" parent="CenterContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HostButton" type="Button" parent="CenterContainer/VBox/NetButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Crear Partida (Host)"
+
+[node name="JoinButton" type="Button" parent="CenterContainer/VBox/NetButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Unirse (Cliente)"
+
+[node name="StatusLabel" type="Label" parent="CenterContainer/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Listo"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[connection signal="pressed" from="CenterContainer/VBox/CpuButtons/YinButton" to="." method="_on_yin_cpu_pressed"]
+[connection signal="pressed" from="CenterContainer/VBox/CpuButtons/YangButton" to="." method="_on_yang_cpu_pressed"]
+[connection signal="pressed" from="CenterContainer/VBox/NetButtons/HostButton" to="." method="_on_host_pressed"]
+[connection signal="pressed" from="CenterContainer/VBox/NetButtons/JoinButton" to="." method="_on_join_pressed"]

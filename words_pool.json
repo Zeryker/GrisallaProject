@@ -1,0 +1,12 @@
+{
+	"yin": {
+		"normal": ["montaña", "roca", "muro", "pergamino", "brisa", "viento", "corte", "filo", "espada", "silencio", "sombra", "calma"],
+		"special": ["la montaña no cede ante la tormenta oscura"]
+	},
+	"yang": {
+		"normal": ["impacto", "fuerza", "choque", "llama", "fuego", "resplandor", "rayo", "centella", "destello", "fervor", "brillo", "acción"],
+		"special": ["el fuego purifica lo que la sombra esconde"]
+	},
+	"clash": ["determinación", "equilibrio", "impetuosidad", "caos", "destino", "sincronía", "dualidad", "colisión"
+	]
+}
