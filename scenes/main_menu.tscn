@@ -20,9 +20,9 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="VBox" type="VBoxContainer" parent="CenterContainer"]
-custom_minimum_size = Vector2(380, 0)
+custom_minimum_size = Vector2(460, 0)
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 12
 
 [node name="Title" type="Label" parent="CenterContainer/VBox"]
 layout_mode = 2
@@ -30,9 +30,10 @@ theme_override_font_sizes/font_size = 32
 text = "GRISALLA"
 horizontal_alignment = 1
 
-[node name="Subtitle" type="Label" parent="CenterContainer/VBox"]
+[node name="SteamStatusLabel" type="Label" parent="CenterContainer/VBox"]
+unique_name_in_owner = true
 layout_mode = 2
-text = "Prototipo Base Funcional"
+text = "Verificando Steam..."
 horizontal_alignment = 1
 
 [node name="HSeparator" type="HSeparator" parent="CenterContainer/VBox"]
@@ -62,42 +63,90 @@ layout_mode = 2
 
 [node name="NetTitle" type="Label" parent="CenterContainer/VBox"]
 layout_mode = 2
-text = "Online PvP (P2P ENet)"
+text = "Online PvP (Steam Lobbies)"
 horizontal_alignment = 1
 
-[node name="NetFields" type="HBoxContainer" parent="CenterContainer/VBox"]
+[node name="LobbyBrowserBox" type="VBoxContainer" parent="CenterContainer/VBox"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="IpInput" type="LineEdit" parent="CenterContainer/VBox/NetFields"]
+[node name="CreateButtons" type="HBoxContainer" parent="CenterContainer/VBox/LobbyBrowserBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CreatePublicButton" type="Button" parent="CenterContainer/VBox/LobbyBrowserBox/CreateButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Crear Lobby Público"
+
+[node name="CreatePrivateButton" type="Button" parent="CenterContainer/VBox/LobbyBrowserBox/CreateButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Crear Privado (Amigos)"
+
+[node name="BrowseButtons" type="HBoxContainer" parent="CenterContainer/VBox/LobbyBrowserBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RefreshButton" type="Button" parent="CenterContainer/VBox/LobbyBrowserBox/BrowseButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Buscar Lobbies Públicos"
+
+[node name="JoinSelectedButton" type="Button" parent="CenterContainer/VBox/LobbyBrowserBox/BrowseButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Unirse al Seleccionado"
+
+[node name="LobbyList" type="ItemList" parent="CenterContainer/VBox/LobbyBrowserBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+
+[node name="JoinIdBox" type="HBoxContainer" parent="CenterContainer/VBox/LobbyBrowserBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LobbyIdInput" type="LineEdit" parent="CenterContainer/VBox/LobbyBrowserBox/JoinIdBox"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-text = "127.0.0.1"
-placeholder_text = "IP del Host"
+placeholder_text = "ID del Lobby privado..."
 
-[node name="PortInput" type="LineEdit" parent="CenterContainer/VBox/NetFields"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(90, 0)
+[node name="JoinIdButton" type="Button" parent="CenterContainer/VBox/LobbyBrowserBox/JoinIdBox"]
 layout_mode = 2
-text = "7777"
-placeholder_text = "Puerto"
+text = "Unirse por ID"
 
-[node name="NetButtons" type="HBoxContainer" parent="CenterContainer/VBox"]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="HostButton" type="Button" parent="CenterContainer/VBox/NetButtons"]
+[node name="LobbyRoomBox" type="VBoxContainer" parent="CenterContainer/VBox"]
 unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CurrentLobbyLabel" type="Label" parent="CenterContainer/VBox/LobbyRoomBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Lobby ID: ..."
+horizontal_alignment = 1
+
+[node name="RoomButtons" type="HBoxContainer" parent="CenterContainer/VBox/LobbyRoomBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CopyIdButton" type="Button" parent="CenterContainer/VBox/LobbyRoomBox/RoomButtons"]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Crear Partida (Host)"
+text = "Copiar ID"
 
-[node name="JoinButton" type="Button" parent="CenterContainer/VBox/NetButtons"]
-unique_name_in_owner = true
+[node name="InviteButton" type="Button" parent="CenterContainer/VBox/LobbyRoomBox/RoomButtons"]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Unirse (Cliente)"
+text = "Invitar (Steam)"
+
+[node name="LeaveLobbyButton" type="Button" parent="CenterContainer/VBox/LobbyRoomBox"]
+layout_mode = 2
+text = "Salir del Lobby"
 
 [node name="StatusLabel" type="Label" parent="CenterContainer/VBox"]
 unique_name_in_owner = true
@@ -108,5 +157,11 @@ autowrap_mode = 2
 
 [connection signal="pressed" from="CenterContainer/VBox/CpuButtons/YinButton" to="." method="_on_yin_cpu_pressed"]
 [connection signal="pressed" from="CenterContainer/VBox/CpuButtons/YangButton" to="." method="_on_yang_cpu_pressed"]
-[connection signal="pressed" from="CenterContainer/VBox/NetButtons/HostButton" to="." method="_on_host_pressed"]
-[connection signal="pressed" from="CenterContainer/VBox/NetButtons/JoinButton" to="." method="_on_join_pressed"]
+[connection signal="pressed" from="CenterContainer/VBox/LobbyBrowserBox/CreateButtons/CreatePublicButton" to="." method="_on_create_public_pressed"]
+[connection signal="pressed" from="CenterContainer/VBox/LobbyBrowserBox/CreateButtons/CreatePrivateButton" to="." method="_on_create_private_pressed"]
+[connection signal="pressed" from="CenterContainer/VBox/LobbyBrowserBox/BrowseButtons/RefreshButton" to="." method="_on_refresh_lobbies_pressed"]
+[connection signal="pressed" from="CenterContainer/VBox/LobbyBrowserBox/BrowseButtons/JoinSelectedButton" to="." method="_on_join_selected_pressed"]
+[connection signal="pressed" from="CenterContainer/VBox/LobbyBrowserBox/JoinIdBox/JoinIdButton" to="." method="_on_join_by_id_pressed"]
+[connection signal="pressed" from="CenterContainer/VBox/LobbyRoomBox/RoomButtons/CopyIdButton" to="." method="_on_copy_id_pressed"]
+[connection signal="pressed" from="CenterContainer/VBox/LobbyRoomBox/RoomButtons/InviteButton" to="." method="_on_invite_friend_pressed"]
+[connection signal="pressed" from="CenterContainer/VBox/LobbyRoomBox/LeaveLobbyButton" to="." method="_on_leave_lobby_pressed"]

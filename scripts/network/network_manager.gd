@@ -5,7 +5,7 @@ signal peer_left(peer_id: int)
 signal connected_to_host
 signal connection_failed
 signal match_config_received(p1_char: int, p2_char: int)
-signal char_submitted_by_remote(raw_char: String)
+signal char_submitted_by_remote(raw_char: String, elapsed_ms: int)
 signal snapshot_received(snapshot: Dictionary)
 
 const DEFAULT_PORT := 7777
@@ -23,6 +23,28 @@ func _ready() -> void:
 	multiplayer.connected_to_server.connect(_on_connected_to_server)
 	multiplayer.connection_failed.connect(_on_connection_failed)
 	multiplayer.server_disconnected.connect(_on_server_disconnected)
+
+
+func host_steam_peer() -> Error:
+	_close_peer_only()
+	var peer := SteamMultiplayerPeer.new()
+	var err := peer.create_host(0)
+	if err != OK:
+		return err
+	multiplayer.multiplayer_peer = peer
+	active_mode = GameTypes.GameMode.ONLINE_PVP
+	return OK
+
+
+func join_steam_peer(host_steam_id: int) -> Error:
+	_close_peer_only()
+	var peer := SteamMultiplayerPeer.new()
+	var err := peer.create_client(host_steam_id, 0)
+	if err != OK:
+		return err
+	multiplayer.multiplayer_peer = peer
+	active_mode = GameTypes.GameMode.ONLINE_PVP
+	return OK
 
 
 func host_game(port: int = DEFAULT_PORT) -> Error:
@@ -47,11 +69,16 @@ func join_game(ip: String, port: int = DEFAULT_PORT) -> Error:
 	return OK
 
 
-func disconnect_game() -> void:
+func _close_peer_only() -> void:
 	if multiplayer.multiplayer_peer != null:
 		multiplayer.multiplayer_peer.close()
 		multiplayer.multiplayer_peer = null
 	remote_peer_id = -1
+
+
+func disconnect_game() -> void:
+	_close_peer_only()
+	SteamManager.leave_lobby()
 
 
 func is_online() -> bool:
@@ -73,9 +100,9 @@ func send_start_match(p1_char: GameTypes.Character, p2_char: GameTypes.Character
 		rpc_id(remote_peer_id, "rpc_start_match", int(p1_char), int(p2_char))
 
 
-func send_char_to_host(raw_char: String) -> void:
+func send_char_to_host(raw_char: String, elapsed_ms: int) -> void:
 	if is_online() and not multiplayer.is_server():
-		rpc_id(1, "rpc_submit_char", raw_char)
+		rpc_id(1, "rpc_submit_char", raw_char, elapsed_ms)
 
 
 func broadcast_snapshot(snapshot: Dictionary) -> void:
@@ -89,10 +116,10 @@ func rpc_start_match(p1_char: int, p2_char: int) -> void:
 
 
 @rpc("any_peer", "call_remote", "reliable")
-func rpc_submit_char(raw_char: String) -> void:
+func rpc_submit_char(raw_char: String, elapsed_ms: int) -> void:
 	if not multiplayer.is_server():
 		return
-	char_submitted_by_remote.emit(raw_char)
+	char_submitted_by_remote.emit(raw_char, elapsed_ms)
 
 
 @rpc("authority", "call_remote", "reliable")

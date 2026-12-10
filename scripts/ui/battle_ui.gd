@@ -47,7 +47,8 @@ func _ready() -> void:
 		NetworkManager.active_mode,
 		NetworkManager.pending_p1_char,
 		NetworkManager.pending_p2_char,
-		is_auth
+		is_auth,
+		_local_idx
 	)
 	_refresh_ui()
 
@@ -69,16 +70,19 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not GameTypes.is_valid_letter(ch):
 		return
 
+	var elapsed_ms := match_controller.get_local_elapsed_ms()
 	if NetworkManager.is_host():
-		if match_controller.submit_char(_local_idx, ch):
+		if match_controller.submit_char(_local_idx, ch, elapsed_ms):
 			_sync_if_host()
 	else:
-		NetworkManager.send_char_to_host(ch)
+		# Client-side prediction: update local UI immediately, then send timed char to Host
+		if match_controller.submit_char(_local_idx, ch, elapsed_ms):
+			NetworkManager.send_char_to_host(ch, elapsed_ms)
 
 
-func _on_remote_char(raw_char: String) -> void:
+func _on_remote_char(raw_char: String, elapsed_ms: int) -> void:
 	if NetworkManager.is_host():
-		if match_controller.submit_char(1, raw_char):
+		if match_controller.submit_char(1, raw_char, elapsed_ms):
 			_sync_if_host()
 
 
